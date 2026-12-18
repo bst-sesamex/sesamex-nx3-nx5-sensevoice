@@ -1,0 +1,423 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-sensevoice
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code
+    source: FunAudioLLM/SenseVoice
+    url: https://github.com/FunAudioLLM/SenseVoice
+    license: MIT
+  - component: Model weights
+    source: FunASR Model Open Source License Agreement v1.1
+    url: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+    license: FunASR model license
+conversion_inputs:
+  included:
+  - path: conversion/assets/sensevoice-s1/sensevoice_s1_11blk.onnx
+    size: 139366487
+    sha256: df5861260f686cad4f891e88e4478e04599d515ba8c8fc80e5d57de8dd6c5160
+  - path: conversion/assets/sensevoice-s2/sensevoice_s2.onnx
+    size: 164355803
+    sha256: c117126a71bedb33ff96d5eda242c7f67f82f57898dc5ecd1b9c0c3774906ecd
+  - path: conversion/assets/sensevoice-s3/sensevoice_s3.onnx
+    size: 164355803
+    sha256: ecdf2bdfdb28e85a51a982dfc1f7fb12ce95c385ba98d046095a61ef0c0bb9ef
+  - path: conversion/assets/sensevoice-s4/sensevoice_s4.onnx
+    size: 164360283
+    sha256: 10f779a17ce3caf9ed6dda8d7f9f523a03e1f3c187e58a6b977fd1696daa46ea
+  - path: conversion/assets/sensevoice-s5/sensevoice_s5.onnx
+    size: 126429012
+    sha256: 0b227f71778e29d25022fd60d52e90110d180565eee61ade6ca48380c40df40c
+  - path: conversion/assets/sensevoice-s6/sensevoice_s6.onnx
+    size: 126433490
+    sha256: 7bbd3831d45ce1d28fc807e4b5369801211a6eca3d7349c5415ca7f56aaf51ae
+  not_included: []
+tasks:
+  asr:
+  - sensevoice-small
+models:
+  sensevoice-small:
+    task: asr
+    chips:
+      a1000:
+        parts:
+        - package: sensevoice-s1-a1000
+          stage: s1
+          path: model/a1000/sensevoice-s1-a1000
+          config: conversion/configs/a1000/sensevoice-s1-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s1-a1000/asr.md
+          model_uid: 611563179
+          inputs:
+          - name: feats
+            shape:
+            - 1
+            - 560
+            - 1
+            - 100
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 560
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 37916015
+          files:
+            sensevoice_s1.ModelGraph.bin: de302122580a5373065050d93d8fc6da19015d0c6eea6ddb150d512888a55371
+            sensevoice_s1.ModelGraph.bin.txt: 0b411e2355fe0a968d1b73d68823909a6c8251ff2187ffe4be92d46d2adf72eb
+            sensevoice_s1.meta: 14c7d7b5f341e1acb1eb1b65b5b972dbda27e5f7ea56d425b29d3cb2328a2c89
+            sensevoice_s1.sdag.bin: 26ba743268d071a80bc2485e22b0fa5402497b3b614bae1520036ab1922639ea
+            weights.bin: 48f56c8f8d92caa98ace87a59465f1b3b70a0ebc223e042bbe474cfadea0316e
+          board_status: supported
+        - package: sensevoice-s2-a1000
+          stage: s2
+          path: model/a1000/sensevoice-s2-a1000
+          config: conversion/configs/a1000/sensevoice-s2-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s2-a1000/asr.md
+          model_uid: 1477571800
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44731572
+          files:
+            sensevoice_s2.ModelGraph.bin: 2ef377ec736d5ccc19852aa8ce02e314bfaf01a80583cca12035c90c6934bbed
+            sensevoice_s2.ModelGraph.bin.txt: 799ef8bd2df14e1a2f82261eb42a373ef2286d6ef2faf9c6bffdecadb886b08c
+            sensevoice_s2.meta: 69c63fb5e064e3c7d5488ce1e2ca83e0bac0faf161b4e528178217011aa79fc9
+            sensevoice_s2.sdag.bin: 24312b242b5f8f74d5207574825858ce6a8fc6c38e257863eedca8e17e6e162f
+            weights.bin: 35bee5f79b467dcaebcfbcbb0f53c9b7eee9c759d131ab1d93e8b3838c7e5ecd
+          board_status: supported
+        - package: sensevoice-s3-a1000
+          stage: s3
+          path: model/a1000/sensevoice-s3-a1000
+          config: conversion/configs/a1000/sensevoice-s3-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s3-a1000/asr.md
+          model_uid: 3913779508
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44731574
+          files:
+            sensevoice_s3.ModelGraph.bin: 2ef377ec736d5ccc19852aa8ce02e314bfaf01a80583cca12035c90c6934bbed
+            sensevoice_s3.ModelGraph.bin.txt: 799ef8bd2df14e1a2f82261eb42a373ef2286d6ef2faf9c6bffdecadb886b08c
+            sensevoice_s3.meta: 999694b75d099ad64e40b07899c6c97912b87c9b8d2c647917c6039b619ea7c7
+            sensevoice_s3.sdag.bin: 7e26ac5958856c1e1b39342932ff7ca682d545ad1ab776d79adf08cce069cca3
+            weights.bin: ce6870b60d778595e513549ada955e3370d8bb8ed09b81177fc068c5f90c1904
+          board_status: supported
+        - package: sensevoice-s4-a1000
+          stage: s4
+          path: model/a1000/sensevoice-s4-a1000
+          config: conversion/configs/a1000/sensevoice-s4-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s4-a1000/asr.md
+          model_uid: 858018789
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44736602
+          files:
+            sensevoice_s4.ModelGraph.bin: bfb07aaa600511f5ad88d038c6493dad35050b7f410f8eef7f92ef7116234c43
+            sensevoice_s4.ModelGraph.bin.txt: 4a04cd4a5bfcaaebe76c706dfb32338a7da31457646ebd762485a7fe3c8f1825
+            sensevoice_s4.meta: ce0c90bfd324ef3c5d5675ce5ccd3314524134e5801e2874a446b79f590df136
+            sensevoice_s4.sdag.bin: c12f2a02fc6b1be29b1328b5b3346133dfb95a2d1373616a5714bbb06806dd6a
+            weights.bin: 604d90b251703fb2305d3bc9bb626eea08adaa4aac75afb16c9b290dd1be2764
+          board_status: supported
+        - package: sensevoice-s5-a1000
+          stage: s5
+          path: model/a1000/sensevoice-s5-a1000
+          config: conversion/configs/a1000/sensevoice-s5-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s5-a1000/asr.md
+          model_uid: 3782538444
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 34409559
+          files:
+            sensevoice_s5.ModelGraph.bin: b6666a2761fa8fc9fa5b55024835af4bee65384bdef7b1a703eed2356b61348a
+            sensevoice_s5.ModelGraph.bin.txt: ecd480cbaa46f441449426c92f264d2fc99642261de179000ccb7d6c82adbbe2
+            sensevoice_s5.meta: aaf6befafd7a2873567268de40d2e6073a7809371c1ecff1e396cd4db3179241
+            sensevoice_s5.sdag.bin: cd097c6fd5b1ca014cd41b1c081df0c9370b0f07b6b637bf2cdcb30238b2f084
+            weights.bin: 4d2da8075ce61bc4900315ebc9155368d26a2ee1d08ab7187823b1be159d2fe1
+          board_status: supported
+        - package: sensevoice-s6-a1000
+          stage: s6
+          path: model/a1000/sensevoice-s6-a1000
+          config: conversion/configs/a1000/sensevoice-s6-a1000/asr.yaml
+          benchmark: benchmarks/a1000/sensevoice-s6-a1000/asr.md
+          model_uid: 1812973477
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 34414587
+          files:
+            sensevoice_s6.ModelGraph.bin: 73f83680eccefc343eecb911a8a0440f946b3b6c72ab16159739a17b0547757e
+            sensevoice_s6.ModelGraph.bin.txt: 1bb971ca4e68c5d9244c9144a661498c9cd9ea38bdf9b9c9be4c6e21548a288b
+            sensevoice_s6.meta: b3c0ddf71cacd30804396084de6bf090d881fd643526c055ced99eee3c6a6580
+            sensevoice_s6.sdag.bin: e5a638c8c8296e757811dc59a63c959dc8250a97ceb02f3ccd04fd6602ca8fc5
+            weights.bin: 6f44c41c0b53f6c25b4aff159ddfee11cedaf1ec96567fe185b1bd4e1331d36e
+          board_status: supported
+      c1200:
+        parts:
+        - package: sensevoice-s1-c1200
+          stage: s1
+          path: model/c1200/sensevoice-s1-c1200
+          config: conversion/configs/c1200/sensevoice-s1-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s1-c1200/asr.md
+          model_uid: 1330997376
+          inputs:
+          - name: feats
+            shape:
+            - 1
+            - 560
+            - 1
+            - 100
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 560
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 37569345
+          files:
+            sensevoice_s1.ModelGraph.bin: 0aa011c80d0c0d2514d49efa0e8bd62cfdd7c54b076d73531cb5869d1a8496a6
+            sensevoice_s1.ModelGraph.bin.txt: 67f13f43928073a2d23db45b0b0cbc2fcf286f731793d611e3b95c14bb2cad5d
+            sensevoice_s1.meta: 730bdeefb0ba203f939595bcd853ee629768cbff44a43c973d2301b01c13d9e3
+            sensevoice_s1.sdag.bin: 189ec6cf08351ea378d103a6adaff4bce9653f4775038711a6f6f43c51cea7a6
+            weights.bin: 6dfe1be5a36e7ff0ecd7587b6618ca3690063ec1593ca5a1c6faeec617c2e773
+          board_status: supported
+        - package: sensevoice-s2-c1200
+          stage: s2
+          path: model/c1200/sensevoice-s2-c1200
+          config: conversion/configs/c1200/sensevoice-s2-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s2-c1200/asr.md
+          model_uid: 4137503257
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44321569
+          files:
+            sensevoice_s2.ModelGraph.bin: 2ceb849b590edd50da41a361e6c3bc9229db6507df515f45a543eeb24444bcc1
+            sensevoice_s2.ModelGraph.bin.txt: 618ade9fbb11928a90bfee0e383c95235fa87d4113667f1f2955b663a60206a2
+            sensevoice_s2.meta: 429572282027298295d4199f6cc00e0cc0f8396e6812c3f1de67f062ff1eedce
+            sensevoice_s2.sdag.bin: de7938ce889fa7689b34a5bffab63232882464e3bdcf1cbac54c3fc18adec279
+            weights.bin: cfd60a36aeb27bc2067bc09c6454f3622317a8dc34a5d268d92d6c9c46891bda
+          board_status: supported
+        - package: sensevoice-s3-c1200
+          stage: s3
+          path: model/c1200/sensevoice-s3-c1200
+          config: conversion/configs/c1200/sensevoice-s3-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s3-c1200/asr.md
+          model_uid: 3146196708
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44321571
+          files:
+            sensevoice_s3.ModelGraph.bin: 2ceb849b590edd50da41a361e6c3bc9229db6507df515f45a543eeb24444bcc1
+            sensevoice_s3.ModelGraph.bin.txt: 618ade9fbb11928a90bfee0e383c95235fa87d4113667f1f2955b663a60206a2
+            sensevoice_s3.meta: 814840d36a4eb4eac6a95f597928fde90c62633d836868d78df00b5c0ea32736
+            sensevoice_s3.sdag.bin: c22c4ed9aa52da35c80a971ed84f335bfc09c67e6e0787362a5bf9d2a0ba78a7
+            weights.bin: 42f7445296b42572d5058500fd6f84b1f447fd832d916507c0f2d33f0341f410
+          board_status: supported
+        - package: sensevoice-s4-c1200
+          stage: s4
+          path: model/c1200/sensevoice-s4-c1200
+          config: conversion/configs/c1200/sensevoice-s4-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s4-c1200/asr.md
+          model_uid: 703469810
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 44326599
+          files:
+            sensevoice_s4.ModelGraph.bin: 74a599cc9f6a5c8da53689e2b407ed46cb1d072b10dcc081a4094b65e7c04235
+            sensevoice_s4.ModelGraph.bin.txt: 8c9a3a8cad4e0ba18e299a88855fb0db1081a606105a797649829b85f3976d25
+            sensevoice_s4.meta: d557682baa376184ed4173e5a072fd1cf912059f66122533e319c5ba87bc1428
+            sensevoice_s4.sdag.bin: f221aaa5971f1bc5d9cdc44b3549754a9f313dbeb08f42624c039db2cc0b0bc5
+            weights.bin: 26140f1e8f5b3353417b3671f2bf5ba89e90cff83eb5e879c8e796c2bafebfee
+          board_status: supported
+        - package: sensevoice-s5-c1200
+          stage: s5
+          path: model/c1200/sensevoice-s5-c1200
+          config: conversion/configs/c1200/sensevoice-s5-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s5-c1200/asr.md
+          model_uid: 1384246948
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 34094170
+          files:
+            sensevoice_s5.ModelGraph.bin: 7a49cca2a69ee41daf75f1db5bef4e020d20714310ba86022442c6695e2d6a21
+            sensevoice_s5.ModelGraph.bin.txt: 642977b5ca9978a8c67116f9b601cc3a396628e8af26a371b0be5269747fe21d
+            sensevoice_s5.meta: 455c1b8d3167896c2e2ea7bcf84fbe598c958c88435fa890ce0073c03dd782ac
+            sensevoice_s5.sdag.bin: 5be66d90d35f2bc9e807db02bbf547153e5c103714d236ef4072d346f772ddc6
+            weights.bin: 95ec4f22de34471ce6b4c3cefcdb97d420081e33feb92505946ce598b64149ae
+          board_status: supported
+        - package: sensevoice-s6-c1200
+          stage: s6
+          path: model/c1200/sensevoice-s6-c1200
+          config: conversion/configs/c1200/sensevoice-s6-c1200/asr.yaml
+          benchmark: benchmarks/c1200/sensevoice-s6-c1200/asr.md
+          model_uid: 3990839125
+          inputs:
+          - name: hidden_in
+            shape:
+            - 1
+            - 512
+            - 1
+            - 100
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 100
+            - 1
+            - 1
+          n_outputs: 1
+          size: 34099198
+          files:
+            sensevoice_s6.ModelGraph.bin: 31562b1a8466d294cdd1ddcf125bd68a6905c4e66fdc623a88ecba567772a42e
+            sensevoice_s6.ModelGraph.bin.txt: 926275292e649d38f23bb3a02fdd27273a4bc16cccfef1753d78d7214c66f55e
+            sensevoice_s6.meta: 8b2c58fdef693f7969e1ef24da98d2bae68a39be411904ca6a0eff4be0cd0659
+            sensevoice_s6.sdag.bin: 5f029d44fbbe07644522122ffe5f2c172b5a59e025c85b99889a23e6ec0f2aba
+            weights.bin: 2d2cd0140f75a0bbc90aa2e69c972efda36f4656b261fcd1317a2834b81ce09e
+          board_status: supported

@@ -1,0 +1,21 @@
+# BSTNNX 8.3.1 compile config for model/a1000/sensevoice-s6-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/sensevoice-s6-a1000/asr.yaml
+# sensevoice_s6 (11-block SANM encoder stage 1, T=100) for A1000B0 (BSTNNX 8.3.1)
+model_path: ./assets/sensevoice-s6/sensevoice_s6.onnx
+model_name: sensevoice_s6
+result_dir: ./output/sensevoice_s6
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: feats
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calib/feats_100
+  size_limit: 10
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
