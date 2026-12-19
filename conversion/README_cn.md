@@ -26,25 +26,25 @@ bstnnx_run --config configs/a1000/sensevoice-s2-a1000/asr.yaml
 
 ## 脚本
 
-- [`export_sensevoice_4d.py`](./export_sensevoice_4d.py)：Export 4D NCHW-native SenseVoice-Small SANM blocks from model.pt for BST A1000B0 (BSTNNX 8.3.1)。
+- [`export_sensevoice_4d.py`](./export_sensevoice_4d.py)：Export 4D NCHW-native SenseVoice-Small SANM blocks from model.pt for SesameX NX-3000-D008-M (BSTNNX 8.3.1)。
 - [`run_sensevoice_full.py`](./run_sensevoice_full.py)：将 SenseVoice-Small 编码器逐段导出为 4D ONNX，生成各段校准数据，并逐段调用 `bstnnx_run` 编译。
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `sensevoice-s1-a1000` | [configs/a1000/sensevoice-s1-a1000/asr.yaml](configs/a1000/sensevoice-s1-a1000/asr.yaml) | `./assets/sensevoice-s1/sensevoice_s1_11blk.onnx` | 是 | .npy `./calib/feats_100` |
-| A1000 | `sensevoice-s2-a1000` | [configs/a1000/sensevoice-s2-a1000/asr.yaml](configs/a1000/sensevoice-s2-a1000/asr.yaml) | `./assets/sensevoice-s2/sensevoice_s2.onnx` | 是 | .npy `./calib/feats_100` |
-| A1000 | `sensevoice-s3-a1000` | [configs/a1000/sensevoice-s3-a1000/asr.yaml](configs/a1000/sensevoice-s3-a1000/asr.yaml) | `./assets/sensevoice-s3/sensevoice_s3.onnx` | 是 | .npy `./calib/feats_100` |
-| A1000 | `sensevoice-s4-a1000` | [configs/a1000/sensevoice-s4-a1000/asr.yaml](configs/a1000/sensevoice-s4-a1000/asr.yaml) | `./assets/sensevoice-s4/sensevoice_s4.onnx` | 是 | .npy `./calib/feats_100` |
-| A1000 | `sensevoice-s5-a1000` | [configs/a1000/sensevoice-s5-a1000/asr.yaml](configs/a1000/sensevoice-s5-a1000/asr.yaml) | `./assets/sensevoice-s5/sensevoice_s5.onnx` | 是 | .npy `./calib/feats_100` |
-| A1000 | `sensevoice-s6-a1000` | [configs/a1000/sensevoice-s6-a1000/asr.yaml](configs/a1000/sensevoice-s6-a1000/asr.yaml) | `./assets/sensevoice-s6/sensevoice_s6.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s1-c1200` | [configs/c1200/sensevoice-s1-c1200/asr.yaml](configs/c1200/sensevoice-s1-c1200/asr.yaml) | `./assets/sensevoice-s1/sensevoice_s1_11blk.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s2-c1200` | [configs/c1200/sensevoice-s2-c1200/asr.yaml](configs/c1200/sensevoice-s2-c1200/asr.yaml) | `./assets/sensevoice-s2/sensevoice_s2.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s3-c1200` | [configs/c1200/sensevoice-s3-c1200/asr.yaml](configs/c1200/sensevoice-s3-c1200/asr.yaml) | `./assets/sensevoice-s3/sensevoice_s3.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s4-c1200` | [configs/c1200/sensevoice-s4-c1200/asr.yaml](configs/c1200/sensevoice-s4-c1200/asr.yaml) | `./assets/sensevoice-s4/sensevoice_s4.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s5-c1200` | [configs/c1200/sensevoice-s5-c1200/asr.yaml](configs/c1200/sensevoice-s5-c1200/asr.yaml) | `./assets/sensevoice-s5/sensevoice_s5.onnx` | 是 | .npy `./calib/feats_100` |
-| C1200 | `sensevoice-s6-c1200` | [configs/c1200/sensevoice-s6-c1200/asr.yaml](configs/c1200/sensevoice-s6-c1200/asr.yaml) | `./assets/sensevoice-s6/sensevoice_s6.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s1-a1000` | [configs/a1000/sensevoice-s1-a1000/asr.yaml](configs/a1000/sensevoice-s1-a1000/asr.yaml) | `./assets/sensevoice-s1/sensevoice_s1_11blk.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s2-a1000` | [configs/a1000/sensevoice-s2-a1000/asr.yaml](configs/a1000/sensevoice-s2-a1000/asr.yaml) | `./assets/sensevoice-s2/sensevoice_s2.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s3-a1000` | [configs/a1000/sensevoice-s3-a1000/asr.yaml](configs/a1000/sensevoice-s3-a1000/asr.yaml) | `./assets/sensevoice-s3/sensevoice_s3.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s4-a1000` | [configs/a1000/sensevoice-s4-a1000/asr.yaml](configs/a1000/sensevoice-s4-a1000/asr.yaml) | `./assets/sensevoice-s4/sensevoice_s4.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s5-a1000` | [configs/a1000/sensevoice-s5-a1000/asr.yaml](configs/a1000/sensevoice-s5-a1000/asr.yaml) | `./assets/sensevoice-s5/sensevoice_s5.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-3000-D008-M | `sensevoice-s6-a1000` | [configs/a1000/sensevoice-s6-a1000/asr.yaml](configs/a1000/sensevoice-s6-a1000/asr.yaml) | `./assets/sensevoice-s6/sensevoice_s6.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s1-c1200` | [configs/c1200/sensevoice-s1-c1200/asr.yaml](configs/c1200/sensevoice-s1-c1200/asr.yaml) | `./assets/sensevoice-s1/sensevoice_s1_11blk.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s2-c1200` | [configs/c1200/sensevoice-s2-c1200/asr.yaml](configs/c1200/sensevoice-s2-c1200/asr.yaml) | `./assets/sensevoice-s2/sensevoice_s2.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s3-c1200` | [configs/c1200/sensevoice-s3-c1200/asr.yaml](configs/c1200/sensevoice-s3-c1200/asr.yaml) | `./assets/sensevoice-s3/sensevoice_s3.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s4-c1200` | [configs/c1200/sensevoice-s4-c1200/asr.yaml](configs/c1200/sensevoice-s4-c1200/asr.yaml) | `./assets/sensevoice-s4/sensevoice_s4.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s5-c1200` | [configs/c1200/sensevoice-s5-c1200/asr.yaml](configs/c1200/sensevoice-s5-c1200/asr.yaml) | `./assets/sensevoice-s5/sensevoice_s5.onnx` | 是 | .npy `./calib/feats_100` |
+| NX-5000-D016-M | `sensevoice-s6-c1200` | [configs/c1200/sensevoice-s6-c1200/asr.yaml](configs/c1200/sensevoice-s6-c1200/asr.yaml) | `./assets/sensevoice-s6/sensevoice_s6.onnx` | 是 | .npy `./calib/feats_100` |
 
 ## 输入格式
 

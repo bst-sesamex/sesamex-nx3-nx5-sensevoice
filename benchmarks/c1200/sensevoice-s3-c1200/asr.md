@@ -1,6 +1,6 @@
 # SenseVoice-Small · `sensevoice-s3-c1200`
 
-Speech recognition (encoder) · NX-5 (C1200) · BSTNNX `8.3.1-de1720ad` · model `sensevoice-small` · part 3 of 6 (`s3`)
+Speech recognition (encoder) · NX-5000-D016-M · BSTNNX `8.3.1-de1720ad` · model `sensevoice-small` · part 3 of 6 (`s3`)
 
 Parts in execution order: [`sensevoice-s1-c1200`](../../../benchmarks/c1200/sensevoice-s1-c1200/asr.md) → [`sensevoice-s2-c1200`](../../../benchmarks/c1200/sensevoice-s2-c1200/asr.md) → **`sensevoice-s3-c1200`** → [`sensevoice-s4-c1200`](../../../benchmarks/c1200/sensevoice-s4-c1200/asr.md) → [`sensevoice-s5-c1200`](../../../benchmarks/c1200/sensevoice-s5-c1200/asr.md) → [`sensevoice-s6-c1200`](../../../benchmarks/c1200/sensevoice-s6-c1200/asr.md)
 
@@ -8,7 +8,7 @@ Parts in execution order: [`sensevoice-s1-c1200`](../../../benchmarks/c1200/sens
 
 | Item | Value |
 |---|---|
-| Board | Aura · NX-5 (C1200) |
+| Board | NX-5000-D016-M |
 | System | BST OS `V2.1.1_20261210-224245_391612`, kernel `6.1.64-rt17` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.2.3`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |

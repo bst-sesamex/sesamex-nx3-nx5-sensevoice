@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # SenseVoice-Small
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Speech recognition with SenseVoice-Small: the 70-block SANM encoder compiled as six NPU parts. The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Speech recognition with SenseVoice-Small: the 70-block SANM encoder compiled as six NPU parts. The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -26,7 +26,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent calls/s | NX-5 (C1200) equivalent calls/s |
+| Model | Task | Input | Parts | NX-3000-D008-M (calls/s) | NX-5000-D016-M (calls/s) |
 |-|-|-|-:|-:|-:|
 | `sensevoice-small` | Speech recognition (encoder) | 1x560x1x100 | 6 | 7.85 ([1](benchmarks/a1000/sensevoice-s1-a1000/asr.md) + [2](benchmarks/a1000/sensevoice-s2-a1000/asr.md) + [3](benchmarks/a1000/sensevoice-s3-a1000/asr.md) + [4](benchmarks/a1000/sensevoice-s4-a1000/asr.md) + [5](benchmarks/a1000/sensevoice-s5-a1000/asr.md) + [6](benchmarks/a1000/sensevoice-s6-a1000/asr.md)) | 11.77 ([1](benchmarks/c1200/sensevoice-s1-c1200/asr.md) + [2](benchmarks/c1200/sensevoice-s2-c1200/asr.md) + [3](benchmarks/c1200/sensevoice-s3-c1200/asr.md) + [4](benchmarks/c1200/sensevoice-s4-c1200/asr.md) + [5](benchmarks/c1200/sensevoice-s5-c1200/asr.md) + [6](benchmarks/c1200/sensevoice-s6-c1200/asr.md)) |
 
@@ -36,10 +36,10 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `sensevoice-small` | `sensevoice-s1-a1000` → `sensevoice-s2-a1000` → `sensevoice-s3-a1000` → `sensevoice-s4-a1000` → `sensevoice-s5-a1000` → `sensevoice-s6-a1000` | 229.8 MiB | [1](conversion/configs/a1000/sensevoice-s1-a1000/asr.yaml) [2](conversion/configs/a1000/sensevoice-s2-a1000/asr.yaml) [3](conversion/configs/a1000/sensevoice-s3-a1000/asr.yaml) [4](conversion/configs/a1000/sensevoice-s4-a1000/asr.yaml) [5](conversion/configs/a1000/sensevoice-s5-a1000/asr.yaml) [6](conversion/configs/a1000/sensevoice-s6-a1000/asr.yaml) | [1](benchmarks/a1000/sensevoice-s1-a1000/asr.md) [2](benchmarks/a1000/sensevoice-s2-a1000/asr.md) [3](benchmarks/a1000/sensevoice-s3-a1000/asr.md) [4](benchmarks/a1000/sensevoice-s4-a1000/asr.md) [5](benchmarks/a1000/sensevoice-s5-a1000/asr.md) [6](benchmarks/a1000/sensevoice-s6-a1000/asr.md) |
-| C1200 | `sensevoice-small` | `sensevoice-s1-c1200` → `sensevoice-s2-c1200` → `sensevoice-s3-c1200` → `sensevoice-s4-c1200` → `sensevoice-s5-c1200` → `sensevoice-s6-c1200` | 227.7 MiB | [1](conversion/configs/c1200/sensevoice-s1-c1200/asr.yaml) [2](conversion/configs/c1200/sensevoice-s2-c1200/asr.yaml) [3](conversion/configs/c1200/sensevoice-s3-c1200/asr.yaml) [4](conversion/configs/c1200/sensevoice-s4-c1200/asr.yaml) [5](conversion/configs/c1200/sensevoice-s5-c1200/asr.yaml) [6](conversion/configs/c1200/sensevoice-s6-c1200/asr.yaml) | [1](benchmarks/c1200/sensevoice-s1-c1200/asr.md) [2](benchmarks/c1200/sensevoice-s2-c1200/asr.md) [3](benchmarks/c1200/sensevoice-s3-c1200/asr.md) [4](benchmarks/c1200/sensevoice-s4-c1200/asr.md) [5](benchmarks/c1200/sensevoice-s5-c1200/asr.md) [6](benchmarks/c1200/sensevoice-s6-c1200/asr.md) |
+| NX-3000-D008-M | `sensevoice-small` | `sensevoice-s1-a1000` → `sensevoice-s2-a1000` → `sensevoice-s3-a1000` → `sensevoice-s4-a1000` → `sensevoice-s5-a1000` → `sensevoice-s6-a1000` | 229.8 MiB | [1](conversion/configs/a1000/sensevoice-s1-a1000/asr.yaml) [2](conversion/configs/a1000/sensevoice-s2-a1000/asr.yaml) [3](conversion/configs/a1000/sensevoice-s3-a1000/asr.yaml) [4](conversion/configs/a1000/sensevoice-s4-a1000/asr.yaml) [5](conversion/configs/a1000/sensevoice-s5-a1000/asr.yaml) [6](conversion/configs/a1000/sensevoice-s6-a1000/asr.yaml) | [1](benchmarks/a1000/sensevoice-s1-a1000/asr.md) [2](benchmarks/a1000/sensevoice-s2-a1000/asr.md) [3](benchmarks/a1000/sensevoice-s3-a1000/asr.md) [4](benchmarks/a1000/sensevoice-s4-a1000/asr.md) [5](benchmarks/a1000/sensevoice-s5-a1000/asr.md) [6](benchmarks/a1000/sensevoice-s6-a1000/asr.md) |
+| NX-5000-D016-M | `sensevoice-small` | `sensevoice-s1-c1200` → `sensevoice-s2-c1200` → `sensevoice-s3-c1200` → `sensevoice-s4-c1200` → `sensevoice-s5-c1200` → `sensevoice-s6-c1200` | 227.7 MiB | [1](conversion/configs/c1200/sensevoice-s1-c1200/asr.yaml) [2](conversion/configs/c1200/sensevoice-s2-c1200/asr.yaml) [3](conversion/configs/c1200/sensevoice-s3-c1200/asr.yaml) [4](conversion/configs/c1200/sensevoice-s4-c1200/asr.yaml) [5](conversion/configs/c1200/sensevoice-s5-c1200/asr.yaml) [6](conversion/configs/c1200/sensevoice-s6-c1200/asr.yaml) | [1](benchmarks/c1200/sensevoice-s1-c1200/asr.md) [2](benchmarks/c1200/sensevoice-s2-c1200/asr.md) [3](benchmarks/c1200/sensevoice-s3-c1200/asr.md) [4](benchmarks/c1200/sensevoice-s4-c1200/asr.md) [5](benchmarks/c1200/sensevoice-s5-c1200/asr.md) [6](benchmarks/c1200/sensevoice-s6-c1200/asr.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -71,7 +71,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 sensevoice-small
 sh tools/run.sh sensevoice-small --chip c1200
